@@ -116,7 +116,7 @@ export function HeroSection() {
                       </div>
                       <div className="glass-panel p-3 rounded-lg flex-1 hover-lift">
                         <p className="text-sm text-gray-900 font-medium">
-                          Hello! I'm your custom AI assistant. I've been trained on your documents and I'm ready to help
+                          Hello! I&apos;m your custom AI assistant. I&apos;ve been trained on your documents and I&apos;m ready to help
                           answer questions about your business.
                         </p>
                       </div>

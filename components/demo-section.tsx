@@ -54,7 +54,7 @@ export function DemoSection() {
 
           {/* Bottom Quote */}
           <div className="text-center mt-8">
-            <p className="text-lg text-gray-600 italic">"Train. Chat. Improve. Repeat."</p>
+            <p className="text-lg text-gray-600 italic">&ldquo;Train. Chat. Improve. Repeat.&ldquo;</p>
           </div>
 
           {/* Floating Background Elements */}
