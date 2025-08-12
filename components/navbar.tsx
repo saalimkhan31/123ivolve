@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Menu, X, Bot } from "lucide-react"
+import { Menu, X, Bot, ArrowRight } from "lucide-react"
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -104,7 +104,13 @@ export function Navbar() {
                   >
                     Login
                   </Button>
-                  <Button className="gradient-bg text-white justify-start">Try Free</Button>
+
+                  <Button
+                    size="lg"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-emerald-950 px-8 py-4 rounded-xl font-medium transition-all duration-300 hover:scale-105 hover:shadow-xl group shimmer"
+                  >
+                    Try Free
+                  </Button>
                 </div>
               </div>
             </div>

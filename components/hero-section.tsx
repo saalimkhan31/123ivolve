@@ -30,7 +30,7 @@ export function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-4 animate-scale-in" style={{ animationDelay: "0.6s" }}>
               <Button
                 size="lg"
-                className="gradient-bg hover:opacity-90 text-white px-8 py-4 rounded-xl font-medium transition-all duration-300 hover:scale-105 hover:shadow-xl group shimmer"
+                className="bg-emerald-600 hover:bg-emerald-700 text-emerald-950 px-8 py-4 rounded-xl font-medium transition-all duration-300 hover:scale-105 hover:shadow-xl group shimmer"
               >
                 Try Free
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform duration-300" />

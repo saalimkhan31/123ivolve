@@ -123,8 +123,22 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-    cursor: none;
-    color: #1f2937; /* Much darker default text */
+    color: #1f2937;
+    overflow-x: hidden;
+  }
+
+  /* Desktop cursor */
+  @media (hover: hover) and (pointer: fine) {
+    body {
+      cursor: none;
+    }
+  }
+
+  /* Mobile-specific optimizations */
+  @media (max-width: 640px) {
+    body {
+      font-size: 16px; /* Prevent zoom on iOS */
+    }
   }
 }
 
@@ -134,10 +148,77 @@
     box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   }
 
-  .glass-panel:hover {
-    @apply bg-white/30 border-white/40;
-    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    transform: translateY(-2px);
+  /* Desktop hover effects */
+  @media (hover: hover) {
+    .glass-panel:hover {
+      @apply bg-white/30 border-white/40;
+      box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .hover-glow:hover {
+      box-shadow: 0 0 30px rgba(5, 150, 105, 0.6);
+    }
+  }
+
+  /* Mobile touch effects */
+  @media (hover: none) {
+    .hover-lift:active {
+      transform: scale(0.98);
+    }
+
+    .glass-panel:active {
+      @apply bg-white/25;
+    }
+  }
+
+  /* Enhanced glassmorphism for dashboard */
+  .glass-panel-dashboard {
+    @apply bg-white/40 backdrop-blur-lg border border-emerald-200/30;
+    box-shadow: 0 8px 32px 0 rgba(5, 150, 105, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .glass-panel-dashboard:hover {
+    @apply bg-white/50 border-emerald-200/40;
+    box-shadow: 0 12px 40px 0 rgba(5, 150, 105, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  /* Mobile-optimized touch targets */
+  .touch-manipulation {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Mobile-friendly button styles */
+  /* Tablet improvements */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .glass-panel {
+      backdrop-filter: blur(14px);
+    }
+  }
+
+  /* Mobile improvements */
+  @media (max-width: 767px) {
+    .glass-panel {
+      backdrop-filter: blur(12px);
+    }
+
+    button,
+    .touch-manipulation {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   .gradient-text {
@@ -186,30 +267,65 @@
   .animate-scale-in {
     animation: scaleIn 0.6s ease-out forwards;
   }
+
+  .dashboard-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dashboard-card-hover:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.1), 0 10px 10px -5px rgba(5, 150, 105, 0.04);
+  }
+
+  /* Mobile-optimized animations */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float,
+    .animate-float-delayed,
+    .animate-pulse-slow,
+    .animate-bounce-slow,
+    .hover-lift {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  /* Subtle animations for dashboard */
+  .dashboard-fade-in {
+    animation: dashboardFadeIn 0.6s ease-out forwards;
+  }
+
+  /* Mobile scrollbar */
+  @media (max-width: 640px) {
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+  }
 }
 
-/* Custom cursor */
-.custom-cursor {
-  position: fixed;
-  width: 20px;
-  height: 20px;
-  background: linear-gradient(135deg, #059669, #10b981);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transition: transform 0.1s ease;
-  mix-blend-mode: difference;
-}
+/* Custom cursor - disabled on mobile */
+@media (hover: hover) {
+  .custom-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
 
-.custom-cursor-trail {
-  position: fixed;
-  width: 8px;
-  height: 8px;
-  background: linear-gradient(135deg, #10b981, #34d399);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  opacity: 0.7;
+  .custom-cursor-trail {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, #10b981, #34d399);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.7;
+  }
 }
 
 /* Smooth scrolling */
@@ -233,6 +349,42 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, #059669, #10b981);
+}
+
+/* Desktop-specific improvements */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(16px);
+  }
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 640px) {
+  /* Prevent horizontal scroll */
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Better mobile spacing */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Mobile-optimized text sizes */
+  h1 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
 }
 
 /* Animations */
@@ -288,39 +440,30 @@ html {
   }
 }
 
+@keyframes dashboardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(5, 150, 105, 0.4), transparent);
   background-size: 200% 100%;
   animation: shimmer 2s infinite;
 }
 
-/* Glow effects */
-.glow-emerald {
-  box-shadow: 0 0 20px rgba(5, 150, 105, 0.5);
-}
+/* Safe area handling for mobile devices */
+@supports (padding: max(0px)) {
+  .safe-area-inset-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
 
-.glow-purple {
-  box-shadow: 0 0 20px rgba(205, 180, 219, 0.5);
-}
-
-.glow-pink {
-  box-shadow: 0 0 20px rgba(255, 200, 221, 0.5);
-}
-
-.glow-blue {
-  box-shadow: 0 0 20px rgba(189, 224, 254, 0.5);
-}
-
-/* Hover animations */
-.hover-lift {
-  transition: all 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-}
-
-.hover-glow:hover {
-  box-shadow: 0 0 30px rgba(5, 150, 105, 0.6);
+  .safe-area-inset-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
 }
