@@ -1,26 +1,32 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Menu, X, Bot, ArrowRight } from "lucide-react"
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Menu, X, Bot, ArrowRight } from "lucide-react";
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "py-2" : "py-4"}`}>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? "py-4" : "py-2"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className={`glass-panel rounded-2xl px-6 py-3 transition-all duration-300 hover-lift ${isScrolled ? "glow-emerald" : ""}`}
+          className={`glass-panel rounded-2xl px-6 py-3 transition-all duration-300 hover-lift ${
+            isScrolled ? "glow-emerald" : ""
+          }`}
         >
           <div className="flex items-center justify-between">
             {/* Logo */}
@@ -77,7 +83,11 @@ export function Navbar() {
               className="md:hidden text-gray-900 hover:text-emerald-600 transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
             </button>
           </div>
 
@@ -85,16 +95,28 @@ export function Navbar() {
           {isMobileMenuOpen && (
             <div className="md:hidden mt-4 pt-4 border-t border-emerald-200 animate-slide-up">
               <div className="flex flex-col space-y-4">
-                <a href="#home" className="text-gray-900 hover:text-emerald-600 transition-colors font-medium">
+                <a
+                  href="#home"
+                  className="text-gray-900 hover:text-emerald-600 transition-colors font-medium"
+                >
                   Home
                 </a>
-                <a href="#features" className="text-gray-900 hover:text-emerald-600 transition-colors font-medium">
+                <a
+                  href="#features"
+                  className="text-gray-900 hover:text-emerald-600 transition-colors font-medium"
+                >
                   Features
                 </a>
-                <a href="#pricing" className="text-gray-900 hover:text-emerald-600 transition-colors font-medium">
+                <a
+                  href="#pricing"
+                  className="text-gray-900 hover:text-emerald-600 transition-colors font-medium"
+                >
                   Pricing
                 </a>
-                <a href="#faq" className="text-gray-900 hover:text-emerald-600 transition-colors font-medium">
+                <a
+                  href="#faq"
+                  className="text-gray-900 hover:text-emerald-600 transition-colors font-medium"
+                >
                   FAQ
                 </a>
                 <div className="flex flex-col space-y-2 pt-4">
@@ -118,5 +140,5 @@ export function Navbar() {
         </div>
       </div>
     </nav>
-  )
+  );
 }
